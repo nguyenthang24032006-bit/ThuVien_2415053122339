@@ -21,6 +21,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnMuon.setOnClickListener {
             muon_2339()
         }
+        binding.btnXoa.setOnClickListener {
+            xoa_2339()
+        }
     }
     private fun capNhatTong_2339() {
         val soPhieu = danhSachMuon_2339.size
@@ -62,6 +65,17 @@ class MainActivity : AppCompatActivity() {
         lastPhieu_2339?.let { item ->
             binding.txtKetQua.text = "Đã lập phiếu: ${item.tenSach_2339}, ${item.soNgay_2339} ngày, phí ${item.phi_2339} đ."
             binding.txtMaPhieu.text = item.maPhieu_2339}
+        capNhatTong_2339()
+    }
+    fun xoa_2339() {
+        binding.edtTenSach.text.clear()
+        binding.edtSoNgay.text.clear()
+        binding.edtTenSach.error = null
+        binding.edtSoNgay.error = null
+        binding.txtKetQua.text = ""
+        binding.txtMaPhieu.text = ""
+        lastPhieu_2339 = null
+        danhSachMuon_2339.clear()
         capNhatTong_2339()
     }
 }
