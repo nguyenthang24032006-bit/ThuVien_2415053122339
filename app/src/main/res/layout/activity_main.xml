@@ -46,6 +46,26 @@
             android:layout_weight="1"
             android:text="Xóa" />
     </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnGiaHan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Gia hạn"
+            android:layout_marginEnd="8dp" />
+        <Button
+            android:id="@+id/btnTra"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Trả" />
+    </LinearLayout>
     <TextView
         android:id="@+id/txtKetQua"
         android:layout_width="match_parent"
