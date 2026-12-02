@@ -24,6 +24,8 @@ class MainActivity : AppCompatActivity() {
         binding.btnXoa.setOnClickListener {
             xoa_2339()
         }
+        binding.btnGiaHan.setOnClickListener { giaHan_2339() }
+        binding.btnTra.setOnClickListener { tra_2339() }
     }
     private fun capNhatTong_2339() {
         val soPhieu = danhSachMuon_2339.size
@@ -67,6 +69,46 @@ class MainActivity : AppCompatActivity() {
             binding.txtMaPhieu.text = item.maPhieu_2339}
         capNhatTong_2339()
     }
+    fun giaHan_2339() {
+        val hienTai = lastPhieu_2339
+        if (hienTai == null) {
+            binding.txtKetQua.text = "Chưa có phiếu để gia hạn"
+            return
+        }
+        val ngayMoi = QuyTacMuon_2339.giaHan_2339(hienTai.soNgay_2339)
+        if (ngayMoi == null) {
+            binding.txtKetQua.text = "Không thể gia hạn quá 30 ngày"
+            return
+        }
+
+        val phiMoi = QuyTacMuon_2339.tinhPhi_2339(ngayMoi)
+        val phieuCapNhat = hienTai.copy(soNgay_2339 = ngayMoi, phi_2339 = phiMoi)
+
+        val viTri = danhSachMuon_2339.indexOfFirst { it.maPhieu_2339 == hienTai.maPhieu_2339 }
+        if (viTri != -1) {
+            danhSachMuon_2339[viTri] = phieuCapNhat
+        }
+        lastPhieu_2339 = phieuCapNhat
+
+        binding.txtKetQua.text = "Đã lập phiếu: ${phieuCapNhat.tenSach_2339}, ${phieuCapNhat.soNgay_2339} ngày, phí ${phieuCapNhat.phi_2339} đ."
+        binding.txtMaPhieu.text = phieuCapNhat.maPhieu_2339
+        capNhatTong_2339()
+    }
+    fun tra_2339() {
+        val hienTai = lastPhieu_2339
+        if (hienTai == null) {
+            binding.txtKetQua.text = "Chưa có phiếu để trả"
+            return
+        }
+
+        val maDaTra = hienTai.maPhieu_2339
+        danhSachMuon_2339.removeAll { it.maPhieu_2339 == maDaTra }
+        lastPhieu_2339 = null
+        binding.txtMaPhieu.text = ""
+        binding.txtKetQua.text = "Đã trả phiếu $maDaTra"
+        capNhatTong_2339()
+    }
+
     fun xoa_2339() {
         binding.edtTenSach.text.clear()
         binding.edtSoNgay.text.clear()
